@@ -18,11 +18,17 @@ public class Email
     private static void ValidateEmail(string value)
     {
         ValidateNotEmpty(value);
+        ValidateFormat(value);
     }
     
     private static void ValidateNotEmpty(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))
             throw new ArgumentException(EmptyEmailError, nameof(value));
+    }
+
+    private static void ValidateFormat(string value)
+    {
+        if (!value.Contains("@")) throw new ArgumentException(InvalidEmailError, nameof(value));
     }
 }
