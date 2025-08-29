@@ -6,6 +6,7 @@ public class Email
 {
 
     public static string EmptyEmailError = "Email cannot be null or white space.*"; 
+    public static string InvalidEmailError = "Email format is invalid.*";
     public string Value { get; }
     
     public Email(string value)

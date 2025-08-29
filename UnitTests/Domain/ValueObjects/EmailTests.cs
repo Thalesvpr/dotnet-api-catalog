@@ -20,4 +20,16 @@ public class EmailTests
             .WithMessage(Email.EmptyEmailError)
             .Which.ParamName.Should().Be("value");
     }
+    
+    [Fact]
+    public void Given_InvalidEmail_When_Create_Then_ShouldThrowArgumentException()
+    {
+        var input = "invalid-email";
+    
+        Action action = () => new Email(input);
+    
+        action.Should().Throw<ArgumentException>()
+            .WithMessage(Email.InvalidEmailError)
+            .Which.ParamName.Should().Be("value");
+    }
 }
