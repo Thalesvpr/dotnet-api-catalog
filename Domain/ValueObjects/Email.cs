@@ -10,7 +10,18 @@ public class Email
     
     public Email(string value)
     {
+        ValidateEmail(value);
         Value = value;
     }
     
+    private static void ValidateEmail(string value)
+    {
+        ValidateNotEmpty(value);
+    }
+    
+    private static void ValidateNotEmpty(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            throw new ArgumentException(EmptyEmailError, nameof(value));
+    }
 }
