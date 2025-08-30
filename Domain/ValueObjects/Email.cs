@@ -1,8 +1,9 @@
 ﻿using System.Text.RegularExpressions;
+using Domain.BaseAbstractions;
 
 namespace Domain.ValueObjects;
 
-public class Email
+public class Email : BaseValueObject
 {
 
     public static string EmptyEmailError = "Email cannot be null or white space.*"; 
@@ -30,5 +31,10 @@ public class Email
     private static void ValidateFormat(string value)
     {
         if (!value.Contains("@")) throw new ArgumentException(InvalidEmailError, nameof(value));
+    }
+    
+    protected override IEnumerable<object> GetEqualityComponents()
+    {
+        yield return Value;
     }
 }
