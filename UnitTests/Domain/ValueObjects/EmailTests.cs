@@ -32,4 +32,14 @@ public class EmailTests
             .WithMessage(Email.InvalidEmailError)
             .Which.ParamName.Should().Be("value");
     }
+    
+    [Fact]
+    public void Given_ValidEmail_When_Create_Then_ShouldCreateEmailSuccessfully()
+    {
+        var input = "thalesvpereira017@gmail.com";
+        ;
+        var result = new Email(input);
+    
+        result.Value.Should().Be(input);
+    }
 }
