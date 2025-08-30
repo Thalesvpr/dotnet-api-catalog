@@ -17,7 +17,7 @@ public class PasswordTests
 
         // Assert
         action.Should().Throw<ArgumentException>()
-            .WithMessage("Password cannot be null or white space.*")
+            .WithMessage(Password.EmptyPasswordError)
             .Which.ParamName.Should().Be("value");
     }
 }
