@@ -1,79 +1,44 @@
-# ADR-006: BaseEntity with Audit and Soft Delete
-
-**Status:** 🟡 Proposed  
+# ADR-006: BaseEntity — auditoria (UTC) e soft delete
+**Status:** ✅ Accepted  
 **Data:** 2025-08-29
 
 ## Contexto
-
-Precisamos definir a estrutura base para todas as entities do domínio. As entities precisam de identidade única, rastreamento de mudanças e capacidade de exclusão lógica para suportar funcionalidades de auditoria e recuperação de dados.
-
-## Opções Consideradas
-
-### Opção 1: Entity Simples
-- Apenas Id como identificador
-- Sem audit trail
-- Hard delete apenas
-
-### Opção 2: Entity com Audit Básico
-- Id + CreatedAt/UpdatedAt
-- Sem soft delete
-- Touch manual para updates
-
-### Opção 3: Entity Completa (RECOMENDADA)
-- Id auto-gerado + audit trail completo
-- Soft delete com restore
-- Touch para updates manuais
-- Timestamps UTC para consistência
-
-## Critérios de Decisão
-
-**Funcionalidade:**
-- Rastreabilidade de mudanças (auditoria)
-- Recuperação de dados excluídos
-- Identificação única global
-- Consistência temporal (timezone)
-
-**Arquitetura:**
-- Reutilização em todas entities
-- Padrão consistente no domínio
-- Preparação para sistemas distribuídos
-- Facilidade de implementação
-
-**Performance:**
-- Overhead de storage aceitável
-- Queries eficientes com filtros
-- Memory footprint controlado
+Precisamos de uma base única para entidades com identidade estável, rastreio de mudanças e exclusão reversível.
 
 ## Decisão
+Adotado **BaseEntity** com:
+- `Id` (`Guid`) auto-gerado
+- `CreatedAt`/`UpdatedAt` em **UTC**
+- `Touch()` para atualizar `UpdatedAt`
+- `MarkAsDeleted()` / `Restore()` com flag (`IsDeleted`)
+- Igualdade por **Id + tipo** da entidade
 
-**PENDENTE** - Implementar BaseEntity com audit trail completo e soft delete.
+## O que fica fora / evitado
+- **Hard delete** por padrão (apenas em rotas administrativas específicas)
+- `DateTime.Now` (sempre **UTC**)
+- Id incremental (`int`) como padrão (usar `Guid` por distribuição)
+- Lógica de auditoria duplicada em cada entidade (centralizar na base)
 
-**Recursos propostos:**
-- Id como Guid auto-gerado
-- CreatedAt/UpdatedAt timestamps
-- Touch() para updates manuais
-- SoftDelete()/Restore() para exclusão lógica
-- DateTime.UtcNow para consistência
-- Equality por Id + tipo da entity
+## Racional (curto)
+- Auditoria e recuperação são requisitos recorrentes
+- UTC evita inconsistências de timezone
+- `Guid` simplifica cenários distribuídos e merges entre bancos
+- Centralizar reduz divergência e bugs de implementação
 
 ## Consequências
+**+** Trilha de auditoria uniforme; recuperação pós-exclusão; consistência temporal  
+**–** Precisa filtrar `IsDeleted` nas queries; leve overhead de campos extras
 
-### Positivas
-- Audit trail automático em todas entities
-- Capacidade de recovery de dados
-- Consistência temporal e de identidade
-- Base sólida para funcionalidades futuras
+## Implementação realizada
+- ✅ `Id` e timestamps gerados automaticamente
+- ✅ `Touch()` atualiza `UpdatedAt`
+- ✅ `MarkAsDeleted()`/`Restore()` alteram estado corretamente
+- 🟡 Igualdade por `Id + tipo` (em desenvolvimento)
+- ✅ Testes cobrindo criação, toque, soft delete, restore
 
-### Negativas
-- Overhead de 3 DateTime por entity
-- Complexidade adicional nas queries (filtrar IsDeleted)
-- Guid consome mais memória que int
+**Commits:** feat (BaseEntity) [GREEN] - auto-generation, Touch, MarkAsDeleted, Restore
 
-## Implementação
-
-### Critérios de Aceitação
-- Auto-generation de Id e timestamps
-- Touch atualiza UpdatedAt corretamente
-- Soft delete funciona com restore
-- Equality funciona por Id entre mesmo tipo
-- Testes cobrem todos os cenários
+## Próximos passos
+- Finalizar igualdade por Id + tipo
+- Implementar User entity como prova de conceito
+- Documentar padrão de queries com filtro `IsDeleted`
