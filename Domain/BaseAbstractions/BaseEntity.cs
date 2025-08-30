@@ -15,4 +15,8 @@ public abstract class BaseEntity
         CreatedAt = now;
         UpdatedAt = now;
     }
+    public void Touch()
+    {
+        UpdatedAt = DateTime.UtcNow;
+    }
 }
