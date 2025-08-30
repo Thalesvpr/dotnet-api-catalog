@@ -38,5 +38,18 @@ public class BaseEntityTests
         entity.UpdatedAt.Should().BeAfter(originalUpdatedAt);
         entity.CreatedAt.Should().Be(originalUpdatedAt); // CreatedAt não muda
     }
+    [Fact]
+    public void Given_Entity_When_SoftDelete_Then_ShouldMarkAsDeleted()
+    {
+        // Arrange
+        var entity = new TestEntity();
+    
+        // Act
+        entity.SoftDelete();
+    
+        // Assert
+        entity.DeletedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
+        entity.IsDeleted.Should().BeTrue();
+    }
     
 }
