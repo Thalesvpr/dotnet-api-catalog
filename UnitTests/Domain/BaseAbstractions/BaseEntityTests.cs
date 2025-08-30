@@ -23,4 +23,20 @@ public class BaseEntityTests
         entity.IsDeleted.Should().BeFalse();
     }
     
+    [Fact]
+    public void Given_Entity_When_Touch_Then_ShouldUpdateTimestamp()
+    {
+        // Arrange
+        var entity = new TestEntity();
+        var originalUpdatedAt = entity.UpdatedAt;
+        Thread.Sleep(10); // Garantir diferença de tempo
+
+        // Act
+        entity.Touch();
+
+        // Assert
+        entity.UpdatedAt.Should().BeAfter(originalUpdatedAt);
+        entity.CreatedAt.Should().Be(originalUpdatedAt); // CreatedAt não muda
+    }
+    
 }
