@@ -27,4 +27,8 @@ public abstract class BaseEntity
             Touch();
         }
     }
+    public void Restore()
+    {
+        DeletedAt = null;
+    }
 }
