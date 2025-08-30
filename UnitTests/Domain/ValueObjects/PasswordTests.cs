@@ -36,4 +36,18 @@ public class PasswordTests
             .WithMessage("Password must be at least 6 characters long.*")
             .Which.ParamName.Should().Be("value");
     }
+    [Fact]
+    public void Given_PasswordTooLong_When_Create_Then_ShouldThrowArgumentException()
+    {
+        // Arrange
+        var input = new string('a', 101); // 101 caracteres
+
+        // Act
+        Action action = () => new Password(input);
+
+        // Assert
+        action.Should().Throw<ArgumentException>()
+            .WithMessage("Password cannot exceed 100 characters.*")
+            .Which.ParamName.Should().Be("value");
+    }
 }
