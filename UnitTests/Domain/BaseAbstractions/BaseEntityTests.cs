@@ -45,7 +45,7 @@ public class BaseEntityTests
         var entity = new TestEntity();
     
         // Act
-        entity.SoftDelete();
+        entity.MarkAsDeleted();
     
         // Assert
         entity.DeletedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));

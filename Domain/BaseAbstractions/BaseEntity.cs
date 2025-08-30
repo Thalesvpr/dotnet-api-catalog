@@ -19,4 +19,12 @@ public abstract class BaseEntity
     {
         UpdatedAt = DateTime.UtcNow;
     }
+    public void MarkAsDeleted()
+    {
+        if (!IsDeleted)
+        {
+            DeletedAt = DateTime.UtcNow;
+            Touch();
+        }
+    }
 }
