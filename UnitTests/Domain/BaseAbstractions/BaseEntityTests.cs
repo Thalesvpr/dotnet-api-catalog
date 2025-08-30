@@ -51,5 +51,18 @@ public class BaseEntityTests
         entity.DeletedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(1));
         entity.IsDeleted.Should().BeTrue();
     }
+    [Fact]
+    public void Given_DeletedEntity_When_Restore_Then_ShouldRestoreEntity()
+    {
+        // Arrange
+        var entity = new TestEntity();
+        entity.MarkAsDeleted();
     
+        // Act
+        entity.Restore();
+    
+        // Assert
+        entity.DeletedAt.Should().BeNull();
+        entity.IsDeleted.Should().BeFalse();
+    }
 }
