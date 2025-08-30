@@ -47,7 +47,7 @@ public class PasswordTests
 
         // Assert
         action.Should().Throw<ArgumentException>()
-            .WithMessage("Password cannot exceed 100 characters.*")
+            .WithMessage(Password.TooLongPasswordError)
             .Which.ParamName.Should().Be("value");
     }
 }
