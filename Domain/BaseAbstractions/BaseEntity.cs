@@ -4,7 +4,15 @@ public abstract class BaseEntity
 {
     public Guid Id { get; }
     public DateTime CreatedAt { get; }
-    public DateTime UpdatedAt { get; }
-    public DateTime? DeletedAt { get; }
-    public bool IsDeleted { get; }
+    public DateTime UpdatedAt { get; private set; }
+    public DateTime? DeletedAt { get; private set; }
+    public bool IsDeleted => DeletedAt.HasValue;
+
+    protected BaseEntity()
+    {
+        Id = Guid.NewGuid();
+        var now = DateTime.UtcNow;
+        CreatedAt = now;
+        UpdatedAt = now;
+    }
 }
