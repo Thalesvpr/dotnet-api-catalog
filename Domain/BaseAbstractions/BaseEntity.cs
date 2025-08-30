@@ -15,6 +15,14 @@ public abstract class BaseEntity
         CreatedAt = now;
         UpdatedAt = now;
     }
+
+    protected BaseEntity(Guid id)
+    {
+        Id = id;
+        var now = DateTime.UtcNow;
+        CreatedAt = now;
+        UpdatedAt = now;
+    }
     public void Touch()
     {
         UpdatedAt = DateTime.UtcNow;

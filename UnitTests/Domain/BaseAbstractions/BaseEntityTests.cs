@@ -65,4 +65,22 @@ public class BaseEntityTests
         entity.DeletedAt.Should().BeNull();
         entity.IsDeleted.Should().BeFalse();
     }
+    private class TestEntityWithId : BaseEntity
+    {
+        public TestEntityWithId(Guid id) : base(id) { }
+    }
+    [Fact]
+    public void Given_TwoEntitiesWithSameId_When_CompareEquality_Then_ShouldBeEqual()
+    {
+        // Arrange
+        var id = Guid.NewGuid();
+        var entity1 = new TestEntityWithId(id);
+        var entity2 = new TestEntityWithId(id);
+
+        // Act & Assert
+        entity1.Should().Be(entity2);
+        entity1.Equals(entity2).Should().BeTrue();
+        (entity1 == entity2).Should().BeTrue();
+        (entity1 != entity2).Should().BeFalse();
+    }
 }
