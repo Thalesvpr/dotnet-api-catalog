@@ -12,9 +12,24 @@ Implementar **User Entity** com:
 - `UserRole` enum (User, Admin) para autorização
 - Herança de `BaseEntity` (audit + soft delete)
 - Validação de argumentos obrigatórios
+- **Comportamentos de domínio rico** com Touch automático
+
+## Comportamentos de domínio rico
+**Operações com Touch automático:**
+- `ChangePassword(Password)` — altera senha + auditoria
+- `PromoteToAdmin()` — eleva para admin + auditoria
+- `SetRole(UserRole)` — define role específico + auditoria
+
+**Queries de estado:**
+- `IsAdmin()` — verifica se é admin
+- `CanPerformAdminActions()` — business rule para autorização
+- `HasRole(UserRole)` — verifica role específico
+
+**Lifecycle:**
+- `Deactivate()` — MarkAsDeleted + Touch
+- `Reactivate()` — Restore + Touch
 
 ## O que fica fora / evitado
-- **Change password** por ora (implementar depois se necessário)
 - **Multiple roles** (enum simples suficiente para MVP)
 - **Email verification** (fora do escopo de login básico)
 - **Profile data** (nome, avatar, etc - implementar quando necessário)
@@ -30,8 +45,14 @@ Implementar **User Entity** com:
 **–** Estrutura simples pode precisar evoluir; sem features avançadas de usuário
 
 ## Critérios de aceitação
+**Criação:**
 - User criado com Email + Password + Role default (User)
-- Construtor alternativo com Role específico (Admin)
 - Validação de argumentos nulos
+
+**Comportamentos:**
+- Todas operações de mudança fazem Touch automático
+- Queries de estado funcionam corretamente
+
+**Herança:**
 - Herda comportamentos de BaseEntity (Id, timestamps, soft delete)
 - Equality por Id (via BaseEntity)
