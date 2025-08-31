@@ -26,4 +26,8 @@ public class User : BaseEntity
         Password = newPassword;
         Touch();
     }
+    public bool IsAdmin()
+    {
+        return Role == UserRole.Admin;
+    }
 }
