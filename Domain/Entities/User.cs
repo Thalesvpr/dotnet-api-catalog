@@ -1,0 +1,20 @@
+﻿using Domain.BaseAbstractions;
+using Domain.Enums;
+using Domain.ValueObjects;
+
+namespace Domain.Entities;
+
+public class User : BaseEntity
+{
+    public Email Email { get; }
+    public Password Password { get; private set; }
+    public UserRole Role { get; private set; }
+    
+    public User(Email email, Password password)
+    {
+        Email = email;
+        Password = password;
+        Role = UserRole.User;
+    }
+    
+}
