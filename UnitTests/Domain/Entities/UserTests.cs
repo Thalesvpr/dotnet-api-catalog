@@ -54,4 +54,16 @@ public class UserTests
         user.Password.Should().Be(newPassword);
         user.UpdatedAt.Should().BeAfter(originalUpdatedAt);
     }
+    [Fact]
+    public void Given_User_When_IsAdmin_Then_ShouldReturnCorrectly()
+    {
+        // Arrange
+        var user = new User(new Email("user@domain.com"), new Password("senha123"));
+        var admin = new User(new Email("admin@domain.com"), new Password("senha123"));
+        admin.SetRole(UserRole.Admin);
+    
+        // Act & Assert
+        user.IsAdmin().Should().BeFalse();
+        admin.IsAdmin().Should().BeTrue();
+    }
 }
