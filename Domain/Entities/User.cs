@@ -30,4 +30,9 @@ public class User : BaseEntity
     {
         return Role == UserRole.Admin;
     }
+    public void Deactivate()
+    {
+        MarkAsDeleted();
+        Touch();
+    }
 }
