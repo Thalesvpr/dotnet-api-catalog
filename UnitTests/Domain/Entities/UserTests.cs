@@ -39,4 +39,19 @@ public class UserTests
         user.UpdatedAt.Should().BeAfter(originalUpdatedAt);
     }
     [Fact]
+    public void Given_User_When_ChangePassword_Then_ShouldUpdatePassword()
+    {
+        // Arrange
+        var user = new User(new Email("user@domain.com"), new Password("senha123"));
+        var newPassword = new Password("novasenha456");
+        var originalUpdatedAt = user.UpdatedAt;
+        Thread.Sleep(10);
+    
+        // Act
+        user.ChangePassword(newPassword);
+    
+        // Assert
+        user.Password.Should().Be(newPassword);
+        user.UpdatedAt.Should().BeAfter(originalUpdatedAt);
+    }
 }
