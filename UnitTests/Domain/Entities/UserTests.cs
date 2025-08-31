@@ -23,4 +23,20 @@ public class UserTests
         user.Password.Should().Be(password);
         user.Role.Should().Be(UserRole.User);
     }
+    [Fact]
+    public void Given_User_When_SetRoleToAdmin_Then_ShouldHaveAdminRole()
+    {
+        // Arrange
+        var user = new User(new Email("user@domain.com"), new Password("senha123"));
+        var originalUpdatedAt = user.UpdatedAt;
+        Thread.Sleep(10);
+    
+        // Act
+        user.SetRole(UserRole.Admin);
+    
+        // Assert
+        user.Role.Should().Be(UserRole.Admin);
+        user.UpdatedAt.Should().BeAfter(originalUpdatedAt);
+    }
+    [Fact]
 }
