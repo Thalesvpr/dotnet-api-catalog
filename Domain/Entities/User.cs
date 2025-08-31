@@ -16,10 +16,14 @@ public class User : BaseEntity
         Password = password;
         Role = UserRole.User;
     }
-    
     public void SetRole(UserRole role)
     {
         Role = role;
+        Touch();
+    }
+    public void ChangePassword(Password newPassword)
+    {
+        Password = newPassword;
         Touch();
     }
 }
