@@ -1,12 +1,12 @@
 # ADR-007: User Entity — autenticação com roles
-**Status:** 🟡 Proposed  
+**Status:** ✅ Accepted  
 **Data:** 2025-08-29
 
 ## Contexto
 Precisamos de uma entidade User para autenticação básica com controle de acesso por roles (User/Admin).
 
-## Decisão proposta
-Implementar **User Entity** com:
+## Decisão
+Implementado **User Entity** com:
 - `Email` (value object) como identificação única
 - `Password` (value object) para autenticação
 - `UserRole` enum (User, Admin) para autorização
@@ -56,3 +56,24 @@ Implementar **User Entity** com:
 **Herança:**
 - Herda comportamentos de BaseEntity (Id, timestamps, soft delete)
 - Equality por Id (via BaseEntity)
+
+## Implementação realizada
+**Criação:**
+- ✅ User criado com Email + Password + Role default (User)
+- ✅ Validação de argumentos nulos
+
+**Comportamentos:**
+- ✅ PromoteToAdmin() com Touch automático
+- ✅ SetRole(UserRole) com Touch automático  
+- ✅ ChangePassword(Password) com Touch automático
+- ✅ IsAdmin() query method
+- ✅ Deactivate() com MarkAsDeleted + Touch
+- 🟡 Reactivate() (pendente se necessário)
+- 🟡 CanPerformAdminActions() (pendente se necessário)
+- 🟡 HasRole(UserRole) (pendente se necessário)
+
+**Herança:**
+- ✅ Herda comportamentos de BaseEntity (Id, timestamps, soft delete)
+- ✅ Equality por Id (via BaseEntity)
+
+**Commits:** feat (User) [GREEN] - construtor, PromoteToAdmin, SetRole, ChangePassword, IsAdmin, Deactivate
