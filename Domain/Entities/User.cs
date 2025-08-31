@@ -17,4 +17,9 @@ public class User : BaseEntity
         Role = UserRole.User;
     }
     
+    public void SetRole(UserRole role)
+    {
+        Role = role;
+        Touch();
+    }
 }
