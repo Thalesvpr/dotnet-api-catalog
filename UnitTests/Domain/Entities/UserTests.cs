@@ -66,4 +66,19 @@ public class UserTests
         user.IsAdmin().Should().BeFalse();
         admin.IsAdmin().Should().BeTrue();
     }
+    [Fact]
+    public void Given_User_When_Deactivate_Then_ShouldMarkAsDeleted()
+    {
+        // Arrange
+        var user = new User(new Email("user@domain.com"), new Password("senha123"));
+        var originalUpdatedAt = user.UpdatedAt;
+        Thread.Sleep(10);
+    
+        // Act
+        user.Deactivate();
+    
+        // Assert
+        user.IsDeleted.Should().BeTrue();
+        user.UpdatedAt.Should().BeAfter(originalUpdatedAt);
+    }
 }
