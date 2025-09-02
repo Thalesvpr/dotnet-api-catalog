@@ -12,16 +12,19 @@ public class ApplicationDbContext : DbContext
     }
 
     public DbSet<User> Users { get; set; }
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
     
-        // Filtro global para soft delete
+        // Configuração global para BaseEntity
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
             if (typeof(BaseEntity).IsAssignableFrom(entityType.ClrType))
             {
+                // Configurar Id como chave primária
+                modelBuilder.Entity(entityType.ClrType).HasKey("Id");
+            
+                // Filtro global para soft delete
                 var parameter = Expression.Parameter(entityType.ClrType, "e");
                 var property = Expression.Property(parameter, nameof(BaseEntity.IsDeleted));
                 var condition = Expression.Not(property);
@@ -34,18 +37,18 @@ public class ApplicationDbContext : DbContext
         // Configurações específicas
         ConfigureUser(modelBuilder);
     }
+
     private static void ConfigureUser(ModelBuilder modelBuilder)
     {
         var userEntity = modelBuilder.Entity<User>();
-        
+    
         userEntity.OwnsOne(u => u.Email, email =>
         {
             email.Property(e => e.Value).HasColumnName("Email");
         });
-        
+    
         userEntity.OwnsOne(u => u.Password, password =>
         {
             password.Property(p => p.Value).HasColumnName("Password");
         });
-    }
-}
+    }}
