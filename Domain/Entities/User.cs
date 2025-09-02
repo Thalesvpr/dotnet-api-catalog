@@ -10,6 +10,9 @@ public class User : BaseEntity
     public Password Password { get; private set; }
     public UserRole Role { get; private set; }
     
+    // Construtor privado para EF Core
+    public User() {}
+    
     public User(Email email, Password password)
     {
         Email = email;
