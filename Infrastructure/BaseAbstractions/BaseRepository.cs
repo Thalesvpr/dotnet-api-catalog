@@ -1,6 +1,7 @@
 ﻿using Domain.BaseAbstractions;
 using Infrastructure.Data;
 using Infrastructure.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.BaseAbstractions;
 
@@ -19,23 +20,38 @@ public class BaseRepository<T> : IBaseRepository<T> where T : BaseEntity
         return entity;
     }
 
-    public Task<T?> GetByIdAsync(Guid id)
+    public async Task<T?> GetByIdAsync(Guid id)
     {
-        throw new NotImplementedException();
+        var entity = await _context.Set<T>().FindAsync(id);
+        return entity != null && !entity.IsDeleted ? entity : null;
     }
 
-    public Task<IEnumerable<T>> GetAllAsync()
+    public async Task<IEnumerable<T>> GetAllAsync()
     {
-        throw new NotImplementedException();
+        return await Task.FromResult(
+            _context.Set<T>()
+                .AsEnumerable()
+                .Where(e => !e.IsDeleted)
+                .ToList()
+        );
     }
 
-    public Task<T> UpdateAsync(T entity)
+    public async Task<T> UpdateAsync(T entity)
     {
-        throw new NotImplementedException();
+        entity.Touch();
+        _context.Set<T>().Update(entity);
+        return entity;
     }
 
-    public Task DeleteAsync(Guid id)
+    public async Task DeleteAsync(Guid id)
     {
-        throw new NotImplementedException();
+        var entity = await _context.Set<T>().FindAsync(id);
+            
+        if (entity == null || entity.IsDeleted)
+        {
+            throw new InvalidOperationException($"Entity with ID {id} not found.");
+        }
+        
+        entity.MarkAsDeleted();
     }
 }
