@@ -1,5 +1,4 @@
-﻿using System.Linq.Expressions;
-using Domain.BaseAbstractions;
+﻿using Domain.BaseAbstractions;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,25 +11,18 @@ public class ApplicationDbContext : DbContext
     }
 
     public DbSet<User> Users { get; set; }
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
     
-        // Configuração global para BaseEntity
+        // Configuração básica para BaseEntity (sem query filter global)
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
             if (typeof(BaseEntity).IsAssignableFrom(entityType.ClrType))
             {
                 // Configurar Id como chave primária
                 modelBuilder.Entity(entityType.ClrType).HasKey("Id");
-            
-                // Filtro global para soft delete
-                var parameter = Expression.Parameter(entityType.ClrType, "e");
-                var property = Expression.Property(parameter, nameof(BaseEntity.IsDeleted));
-                var condition = Expression.Not(property);
-                var lambda = Expression.Lambda(condition, parameter);
-            
-                modelBuilder.Entity(entityType.ClrType).HasQueryFilter(lambda);
             }
         }
     
@@ -51,4 +43,5 @@ public class ApplicationDbContext : DbContext
         {
             password.Property(p => p.Value).HasColumnName("Password");
         });
-    }}
+    }
+}
